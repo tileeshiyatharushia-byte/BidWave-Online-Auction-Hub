@@ -1,0 +1,33 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+bin/
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+### Eclipse ###
+.metadata/
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.settings/
+.classpath
+.project
+.factorypath
+### Visual Studio Code ###
+.vscode/
+### Logs ###
+*.log
+### OS ###
+.DS_Store
+Thumbs.db
+### Environment ###
+.env
+.env.local
+.env.properties
