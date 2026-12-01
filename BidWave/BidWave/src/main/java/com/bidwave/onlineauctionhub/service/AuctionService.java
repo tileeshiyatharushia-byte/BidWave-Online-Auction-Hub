@@ -116,7 +116,7 @@ public class AuctionService {
         for (Admin admin : admins) {
             String message = "New auction '" + savedAuction.getItemName() + "' is pending your approval.";
             notificationService.createNotification(admin, message);
-            emailService.sendAdminApprovalNotification(admin.getEmail(), savedAuction);
+            //emailService.sendAdminApprovalNotification(admin.getEmail(), savedAuction);
         }
 
         // Broadcast real-time dashboard update after new auction creation
@@ -218,18 +218,18 @@ public class AuctionService {
         if ("ACTIVE".equalsIgnoreCase(newStatus)) {
             notificationService.createNotification(auction.getSeller(),
                     "Your auction '" + auction.getItemName() + "' has been approved!");
-            emailService.sendSellerAuctionApprovedNotification(auction.getSeller().getEmail(), auction);
+            //emailService.sendSellerAuctionApprovedNotification(auction.getSeller().getEmail(), auction);
 
             // Consider changing this to a more scalable notification strategy
             List<Buyer> buyers = buyerRepository.findAll();
             for (Buyer buyer : buyers) {
                 notificationService.createNotification(buyer, "A new item is up for auction: " + auction.getItemName());
-                emailService.sendNewAuctionNotificationToBuyer(buyer.getEmail(), auction);
+                //emailService.sendNewAuctionNotificationToBuyer(buyer.getEmail(), auction);
             }
         } else if ("DISAPPROVED".equalsIgnoreCase(newStatus)) {
             notificationService.createNotification(auction.getSeller(),
                     "Your auction '" + auction.getItemName() + "' was disapproved.");
-            emailService.sendSellerAuctionDisapprovedNotification(auction.getSeller().getEmail(), auction);
+            //emailService.sendSellerAuctionDisapprovedNotification(auction.getSeller().getEmail(), auction);
         }
 
         Auction updatedAuction = auctionRepository.save(auction);

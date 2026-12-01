@@ -33,3 +33,28 @@ Thumbs.db
 .env
 .env.local
 .env.properties
+
+# Environment secrets
+.env.*
+!.env.example
+
+# Sensitive local configuration
+application-local.properties
+
+# Database backups
+*.sql
+*.sql.gz
+*.dump
+*.bak
+
+# Local database and uploaded files
+*.zip
+
+# Sensitive Spring configuration
+application.properties
+application-secret.properties
+
+# Credentials and keys
+*.pem
+*.key
+credentials.json

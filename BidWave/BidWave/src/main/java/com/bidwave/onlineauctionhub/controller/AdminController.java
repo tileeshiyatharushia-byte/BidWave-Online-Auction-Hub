@@ -97,22 +97,24 @@ public class AdminController {
         }
     }
 
-    @PostMapping("/auctions/{auctionId}/status")
-    public String updateAuctionStatusFromForm(@PathVariable Long auctionId, @RequestParam String status, RedirectAttributes redirectAttributes) {
-        try {
-            auctionService.updateAuctionStatus(auctionId, new UpdateAuctionStatusRequest(status));
-            redirectAttributes.addFlashAttribute("successMessage", "Auction status updated successfully.");
-        } catch (RuntimeException e) {
-            redirectAttributes.addFlashAttribute("errorMessage", "Failed to update auction status.");
-        }
-        return "redirect:/admin/auctions";
+@PostMapping("/auctions/{auctionId}/status")
+public String updateAuctionStatusFromForm(@PathVariable Long auctionId, @RequestParam String status, RedirectAttributes redirectAttributes) {
+    try {
+        auctionService.updateAuctionStatus(auctionId, new UpdateAuctionStatusRequest(status));
+        redirectAttributes.addFlashAttribute("successMessage", "Auction status updated successfully.");
+    } catch (RuntimeException e) {
+        e.printStackTrace();
+        redirectAttributes.addFlashAttribute("errorMessage", "Failed to update auction status: " + e.getMessage());
     }
 
-    @GetMapping("/reports/activity")
-    public ResponseEntity<SystemReportDto> getSystemActivityReport() {
-        SystemReportDto report = reportService.generateSystemActivityReport();
-        return ResponseEntity.ok(report);
-    }
+    return "redirect:/admin/auctions";
+}
+
+@GetMapping("/reports/activity")
+public ResponseEntity<SystemReportDto> getSystemActivityReport() {
+    SystemReportDto report = reportService.generateSystemActivityReport();
+    return ResponseEntity.ok(report);
+}
 
     @PostMapping("/users/{userId}/delete")
     public String deleteUser(@PathVariable Long userId, RedirectAttributes redirectAttributes) {

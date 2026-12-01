@@ -9,6 +9,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -29,6 +30,9 @@ public class UserService {
     private final NotificationService notificationService;
     private final NotificationRepository notificationRepository;
     private final ReportService reportService;
+
+    @Value("${app.registration.skip-email-verification:false}")
+private boolean skipEmailVerification;
 
     @Autowired
     public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, EmailService emailService,
@@ -70,20 +74,31 @@ public class UserService {
         user.setRegistrationDate(LocalDateTime.now());
         user.setStatus("ACTIVE");
 
-        // Save the user with enabled=false first
-        user.setEnabled(false);
-        User savedUser = userRepository.save(user);
+        User savedUser;
 
-        // Generate token using UUID system
-        String token = UUID.randomUUID().toString();
-        VerificationToken verificationToken = new VerificationToken();
-        verificationToken.setToken(token);
-        verificationToken.setUser(savedUser);
-        verificationToken.setExpiryDate(LocalDateTime.now().plusHours(24));
-        tokenRepository.save(verificationToken);
+if (skipEmailVerification) {
 
-        // Send verification email
-        emailService.sendVerificationEmail(savedUser.getEmail(), token);
+    // Local testing: Enable account without email verification
+    user.setEnabled(true);
+    savedUser = userRepository.save(user);
+
+} else {
+
+    // Production: Require email verification
+    user.setEnabled(false);
+    savedUser = userRepository.save(user);
+
+    String token = UUID.randomUUID().toString();
+
+    VerificationToken verificationToken = new VerificationToken();
+    verificationToken.setToken(token);
+    verificationToken.setUser(savedUser);
+    verificationToken.setExpiryDate(LocalDateTime.now().plusHours(24));
+
+    tokenRepository.save(verificationToken);
+
+    emailService.sendVerificationEmail(savedUser.getEmail(), token);
+}
 
         // Broadcast real-time dashboard update after new user registration
         reportService.broadcastDashboardUpdate();

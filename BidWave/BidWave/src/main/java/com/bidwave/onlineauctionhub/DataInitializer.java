@@ -77,17 +77,28 @@ public class DataInitializer implements CommandLineRunner {
         categoryRepository.saveAll(categories);
         System.out.println(">>>> " + categoryNames.size() + " categories have been seeded to the database.");
     }
+private void createDefaultAdmin() {
+    String adminPassword = System.getenv("DEFAULT_ADMIN_PASSWORD");
 
-    private void createDefaultAdmin() {
-        Admin admin = new Admin();
-        admin.setFirstName("Admin");
-        admin.setLastName("User");
-        admin.setEmail("admin@bidwave.com");
-        admin.setPassword(passwordEncoder.encode("Admin@123"));
-        admin.setStatus("ACTIVE");
-        admin.setEnabled(true);
-        admin.setRegistrationDate(LocalDateTime.now());
-        userRepository.save(admin);
-        System.out.println(">>>> Default admin user created. Email: admin@bidwave.com | Password: Admin@123");
+    if (adminPassword == null || adminPassword.isBlank()) {
+        throw new IllegalStateException(
+                "DEFAULT_ADMIN_PASSWORD environment variable is not configured."
+        );
     }
+
+    Admin admin = new Admin();
+    admin.setFirstName("Admin");
+    admin.setLastName("User");
+    admin.setEmail("admin@bidwave.com");
+    admin.setPassword(passwordEncoder.encode(adminPassword));
+    admin.setStatus("ACTIVE");
+    admin.setEnabled(true);
+    admin.setRegistrationDate(LocalDateTime.now());
+
+    userRepository.save(admin);
+
+    System.out.println(">>>> Default admin user created successfully.");
+}
+
+
 }

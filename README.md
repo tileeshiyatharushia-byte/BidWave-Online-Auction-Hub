@@ -47,24 +47,42 @@ The application uses environment variables to keep sensitive credentials secure.
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/marshadmajeedh/bidwave-online-auction-hub.git
+   git clone https://github.com/tileeshiyatharushia-byte/BidWave-Online-Auction-Hub.git
    cd BidWave
    ```
 
-2. **Configure environment variables:**
-   Export the variables mentioned in the Configuration section.
+2. **Configure the application:**
+   - Refer to `src/main/resources/application-example.properties`.
+   - Create your local `application.properties` file.
+   - Configure the required database, email, and Cloudinary settings.
 
 3. **Build the project:**
+
+   **Windows (PowerShell):**
+   ```powershell
+   .\mvnw.cmd clean install
+   ```
+
+   **Linux / macOS:**
    ```bash
    ./mvnw clean install
    ```
 
 4. **Run the application:**
+
+   **Windows (PowerShell):**
+   ```powershell
+   .\mvnw.cmd spring-boot:run
+   ```
+
+   **Linux / macOS:**
    ```bash
    ./mvnw spring-boot:run
    ```
 
-The server will start at `http://localhost:8080` by default.
+The application will be available at:
+
+`http://localhost:8080`
 
 ## Database Schema
 The project uses Hibernate's `ddl-auto=update` feature, which automatically generates and updates database tables based on the JPA entity mappings provided in the source code.
@@ -72,20 +90,13 @@ The project uses Hibernate's `ddl-auto=update` feature, which automatically gene
 ## File Upload Limits
 The system is configured to handle file uploads (e.g., product images) up to a maximum of **20MB** per file/request.
 
-## Academic Context
-- **Module:** Software Engineering (SE2030)
-- **Year:** Year 2, Semester 1
-- **University:** Sri Lanka Institute Of Information Technology
+## Academic Project
 
-## Contributors
-- **[Marshad Majeeed]** - *Bidding System*
-- **[Sanuwi]** - *Auction Listing*
-- **[Imesh]** - *User Management*
-- **[Tharushi]** - *Notification & Announcements*
-- **[Gayan]** - *Admin Dashboard*
+This project was developed as a group project for the Software Engineering (SE2030) module at the Sri Lanka Institute of Information Technology (SLIIT).
+
+**My Contribution:** Auction Monitoring, Notifications & Announcements.
+
+This project was developed collaboratively as part of our academic coursework.
 
 ---
 *This project is for educational purposes as part of the SE2030 curriculum.*
-
-## License
-This project is licensed under the MIT License - see the LICENSE file for details.
