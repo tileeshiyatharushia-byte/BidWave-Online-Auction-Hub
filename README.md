@@ -9,7 +9,7 @@
 - **ORM:** Spring Data JPA / Hibernate
 - **Image Hosting:** Cloudinary API
 - **Email Service:** Gmail SMTP
-- **Build Tool:** Maven/Gradle
+- **Build Tool:** Maven
 
 ## Key Features
 - **User Management:** Secure registration and login.
@@ -48,7 +48,7 @@ The application uses environment variables to keep sensitive credentials secure.
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/tileeshiyatharushia-byte/BidWave-Online-Auction-Hub.git
-   cd BidWave
+   cd BidWave/BidWave
    ```
 
 2. **Configure the application:**
