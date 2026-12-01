@@ -21,7 +21,7 @@
 ## Prerequisites
 Before running the application, ensure you have the following installed:
 - Java JDK 17 or higher
-- Maven 3.x or Gradle
+- Maven 3.x
 - A MySQL Database instance
 - A Cloudinary account for media storage
 - A Gmail account (with App Password enabled) for email services
